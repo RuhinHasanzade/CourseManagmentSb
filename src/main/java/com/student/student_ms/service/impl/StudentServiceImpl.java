@@ -3,11 +3,13 @@ package com.student.student_ms.service.impl;
 import com.student.student_ms.UserNotFoundException;
 import com.student.student_ms.dto.req.StudentRequestDto;
 import com.student.student_ms.dto.res.StudentResponseDto;
+import com.student.student_ms.entity.Student;
 import com.student.student_ms.repository.StudentRepository;
 import com.student.student_ms.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -17,24 +19,50 @@ public class StudentServiceImpl implements StudentService {
     private StudentRepository studentRepository;
 
     @Override
-    public List<StudentResponseDto> getAllStudents() {
-        return studentRepository.allStudents();
+    public List<Student> getAllStudents() {
+
+        return studentRepository.findAll();
+//        List<StudentResponseDto> studentResponseDtoList = new ArrayList<>();
+//        List<Student> students = studentRepository.findAll();
+//        for (Student student1 : students) {
+//           StudentResponseDto dto =   StudentResponseDto.builder()
+//                    .id(student1.getId())
+//                   .name(student1.getName())
+//                   .email(student1.getEmail())
+//                   .phone(student1.getPhone())
+//                   .build();
+//           studentResponseDtoList.add(dto);
+//        }
+//        return studentResponseDtoList;
     }
 
     @Override
     public StudentResponseDto createStudent(StudentRequestDto studentRequestDto) {
-        var resp = studentRepository.createStudent(studentRequestDto);
-        return resp;
+       Student student = Student.builder()
+               .phone(studentRequestDto.phone())
+               .name(studentRequestDto.name())
+               .email(studentRequestDto.email())
+               .password(studentRequestDto.password())
+               .build();
+       studentRepository.save(student);
+
+       return  StudentResponseDto.builder()
+               .id(student.getId())
+               .name(studentRequestDto.name())
+               .phone(studentRequestDto.phone())
+               .email(studentRequestDto.email())
+               .build();
     }
 
     @Override
     public StudentResponseDto updateStudent(String name , StudentRequestDto studentRequestDto) {
-        return studentRepository.updateStudent( name,studentRequestDto);
+        return null;
     }
 
 
     @Override
     public void deleteStudentByName(String name) {
-        studentRepository.deleteUserByName(name);
+        Student student  = studentRepository.findByName(name).orElseThrow(()-> new UserNotFoundException("User not found" + name));
+        studentRepository.delete(student);
     }
 }

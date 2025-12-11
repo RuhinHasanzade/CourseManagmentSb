@@ -5,9 +5,11 @@ import lombok.*;
 
 @Builder
 public record StudentResponseDto(
+        Long id,
         String name,
         String email,
-        String phone
+        String phone,
+        String password
         ) {
 
 }

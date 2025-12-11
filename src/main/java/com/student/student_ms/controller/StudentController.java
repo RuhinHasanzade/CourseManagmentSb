@@ -2,6 +2,7 @@ package com.student.student_ms.controller;
 
 import com.student.student_ms.dto.req.StudentRequestDto;
 import com.student.student_ms.dto.res.StudentResponseDto;
+import com.student.student_ms.entity.Student;
 import com.student.student_ms.repository.StudentRepository;
 import com.student.student_ms.service.StudentService;
 import com.student.student_ms.service.impl.StudentServiceImpl;
@@ -21,7 +22,7 @@ public class StudentController {
     private final StudentService studentService;
 
     @GetMapping("/students")
-    public ResponseEntity<List<StudentResponseDto>> getAllStudents() {
+    public ResponseEntity<List<Student>> getAllStudents() {
         return ResponseEntity.ok(studentService.getAllStudents());
     }
 
