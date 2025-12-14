@@ -11,7 +11,7 @@ public interface StudentService {
 
     StudentResponseDto createStudent(StudentRequestDto studentRequestDto);
 
-    StudentResponseDto updateStudent(String name , StudentRequestDto studentRequestDto);
+    Student updateStudent(Long id , StudentRequestDto studentRequestDto);
 
     void deleteStudentByName(String name);
 }

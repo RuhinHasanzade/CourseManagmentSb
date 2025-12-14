@@ -40,11 +40,11 @@ public class StudentController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{name}")
-    public ResponseEntity<StudentResponseDto> updateUser(  @PathVariable String name,@RequestBody StudentRequestDto studentRequestDto) {
+    @PutMapping("/{id}")
+    public ResponseEntity<Student> updateUser(  @PathVariable Long id,@RequestBody StudentRequestDto studentRequestDto) {
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(studentService.updateStudent(name,studentRequestDto));
+                .body(studentService.updateStudent(id,studentRequestDto));
     }
 
 }

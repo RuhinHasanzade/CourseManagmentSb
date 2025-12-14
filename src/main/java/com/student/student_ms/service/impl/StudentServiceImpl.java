@@ -55,8 +55,14 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public StudentResponseDto updateStudent(String name , StudentRequestDto studentRequestDto) {
-        return null;
+    public Student updateStudent(Long id, StudentRequestDto studentRequestDto) {
+        Student student = studentRepository.findById(id).orElseThrow(()-> new UserNotFoundException("User not found"));
+        student.setName(studentRequestDto.name());
+        student.setEmail(studentRequestDto.email());
+        student.setPassword(studentRequestDto.password());
+        student.setPhone(studentRequestDto.phone());
+        studentRepository.save(student);
+        return student;
     }
 
 
